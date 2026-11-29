@@ -1,0 +1,8 @@
+family,setting,validation_log_score
+single_gaussian,K=1,37.84205399057657
+finite_hmm,K=2,36.10483081141555
+finite_hmm,K=3,32.920250404881955
+finite_hmm,K=4,32.35256872362238
+hdp_hmm,kappa=0,37.02272925477995
+hdp_hmm,kappa=10,36.1037509095648
+hdp_hmm,kappa=30,35.81755672294972

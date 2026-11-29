@@ -1,0 +1,17 @@
+{
+  "sequence_length": 1200,
+  "viterbi_state_accuracy_after_mean_ordering": 0.9333333333333333,
+  "mean_parameter_rmse": 0.001925272422684618,
+  "estimated_means": [
+    -0.04194231531376614,
+    0.0007449019838094294,
+    0.029558055394902104
+  ],
+  "estimated_standard_deviations": [
+    0.053709287998387006,
+    0.01602315819058797,
+    0.024005804133575146
+  ],
+  "log_likelihood": 2266.7086966537568,
+  "converged": true
+}

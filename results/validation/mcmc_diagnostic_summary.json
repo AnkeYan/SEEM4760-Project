@@ -1,0 +1,12 @@
+{
+  "active_state_count": {
+    "rank_normalized_split_rhat": 1.000667289074665,
+    "approximate_ess": 114.46943979431879,
+    "total_retained_draws": 400
+  },
+  "state_switch_count": {
+    "rank_normalized_split_rhat": 1.003449821136662,
+    "approximate_ess": 293.54341661991026,
+    "total_retained_draws": 400
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "model": "HDP-HMM selected within family by 2010-2011 validation",
+  "kappa": 0.0,
+  "test_months": 24,
+  "mean_active_states": 3.07,
+  "active_states_q05_q95": [
+    2.0,
+    5.0
+  ],
+  "representative_state_count": 3,
+  "coverage_90pct": 1.0,
+  "coverage_95pct": 1.0,
+  "mean_width_90pct": 0.14447824820851943,
+  "mean_width_95pct": 0.180247290231811,
+  "predictive_mean_rmse": 0.031177728548078865,
+  "note": "Monte Carlo intervals; retrospective time split, not fully virgin data after earlier exploration."
+}

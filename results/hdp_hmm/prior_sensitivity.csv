@@ -1,0 +1,4 @@
+alpha,gamma,kappa,k_max,active_mean,active_median,test_log_predictive_density,retained_draws
+2.0,0.5,10,10,2.76,3.0,65.27719399598685,50
+5.0,1.0,10,10,3.6,3.5,65.31802451193876,50
+10.0,3.0,10,10,5.12,5.0,65.47086265581933,50

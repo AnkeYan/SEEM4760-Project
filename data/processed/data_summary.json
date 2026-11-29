@@ -1,0 +1,19 @@
+{
+  "observations": 168,
+  "first_month": "2000-01",
+  "last_month": "2013-12",
+  "train_observations": 134,
+  "test_observations": 34,
+  "sp500_mean": 0.001399939422599142,
+  "sp500_sample_std": 0.04565624411100956,
+  "negative_month_share": 0.4107142857142857,
+  "minimum_return": -0.185636473585464,
+  "minimum_return_month": "2008-10",
+  "maximum_return": 0.102306591858191,
+  "maximum_return_month": "2011-10",
+  "return_acf_lag1": 0.14453809663142395,
+  "squared_return_acf_lag1": 0.27153628712453304,
+  "libor_first_value": 0.0048299834941197,
+  "libor_unit_status": "unconfirmed; provisionally treated as monthly decimal rate",
+  "date_status": "calendar months inferred from complete 2000-2013 span"
+}

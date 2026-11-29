@@ -1,0 +1,15 @@
+{
+  "k_max": 10,
+  "kappa": 10,
+  "seed": 0,
+  "draws": 30,
+  "active_mean": 3.0,
+  "active_median": 3.0,
+  "active_q10": 2.0,
+  "active_q90": 4.0,
+  "material_states_mean": 2.7666666666666666,
+  "switches_mean": 10.3,
+  "test_log_predictive_density": 65.95659036171756,
+  "test_mean_log_predictive_density": 1.9398997165211047,
+  "hit_truncation_fraction": 0.0
+}

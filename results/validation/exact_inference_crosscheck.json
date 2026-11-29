@@ -1,0 +1,7 @@
+{
+  "exact_log_likelihood": 8.7873796233883,
+  "forward_log_likelihood": 8.787379623388299,
+  "ffbs_draws": 10000,
+  "max_state_marginal_error": 0.0068352965821095735,
+  "passed": true
+}

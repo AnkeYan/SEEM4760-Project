@@ -1,0 +1,19 @@
+{
+  "selection_period": "2010-01 to 2011-12",
+  "final_test_period": "2012-01 to 2013-12",
+  "selected_finite_k": 2,
+  "selected_hdp_kappa": 0.0,
+  "final_test_single_gaussian_log_score": 45.20748396757978,
+  "final_test_finite_hmm_log_score": 48.00479350109549,
+  "final_test_hdp_hmm_log_score": 49.167563912514424,
+  "hdp_minus_finite_mean_per_month": 0.04844876714245567,
+  "hdp_minus_finite_total": 1.1627704114189361,
+  "paired_block_bootstrap_95pct_interval_mean_difference": [
+    -0.05409352055856342,
+    0.14182976595824015
+  ],
+  "paired_months_hdp_higher": 13,
+  "paired_months": 24,
+  "rank_normalized_split_rhat_active_count": 1.000667289074665,
+  "note": "Final 24 months were not used to select K or kappa. Exploratory model families and priors still came from earlier work."
+}
