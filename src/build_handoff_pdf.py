@@ -22,11 +22,13 @@ SOURCE = ROOT / "results" / "TEAM_HANDOFF_zh-TW.md"
 TARGET = ROOT / "output" / "pdf" / "HDP-HMM_團隊交接與匯報指引.pdf"
 FONT = Path(r"C:\Windows\Fonts\NotoSansTC-VF.ttf")
 HEADER = "SEEM4760  |  HDP-HMM 專題交接"
+INK = "#263746"
+ACCENT = "#24547a"
 
 
 def inline(text: str) -> str:
     text = html.escape(text)
-    text = re.sub(r"`([^`]+)`", r"<font color='#24547a'>\1</font>", text)
+    text = re.sub(r"`([^`]+)`", lambda match: f"<font color='{ACCENT}'>{match.group(1)}</font>", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", text)
     return text
@@ -37,8 +39,8 @@ def page_frame(canvas, doc):
     w, h = A4
     canvas.setStrokeColor(colors.HexColor("#d7dce2"))
     canvas.line(38, h - 39, w - 38, h - 39)
-    canvas.setFont("NotoTC", 8)
-    canvas.setFillColor(colors.HexColor("#607080"))
+    canvas.setFont("NotoTC", 9 if INK == "#000000" else 8)
+    canvas.setFillColor(colors.HexColor(INK if INK == "#000000" else "#607080"))
     canvas.drawString(40, h - 32, HEADER)
     canvas.drawRightString(w - 40, 25, f"{doc.page}")
     canvas.restoreState()
@@ -79,31 +81,40 @@ def parse_table(lines, styles, available_width):
 
 
 def main(source=SOURCE, target=TARGET, title="HDP-HMM 團隊交接與匯報指引",
-         header="SEEM4760  |  HDP-HMM 專題交接", body_font_size=8.4):
-    global HEADER
+         header="SEEM4760  |  HDP-HMM 專題交接", body_font_size=8.4,
+         high_contrast=False):
+    global HEADER, INK, ACCENT
     HEADER = header
+    INK = "#000000" if high_contrast else "#263746"
+    ACCENT = "#000000" if high_contrast else "#24547a"
+    heading = colors.black if high_contrast else colors.HexColor("#173c5a")
+    subheading = colors.black if high_contrast else colors.HexColor("#265a79")
+    body_color = colors.black if high_contrast else colors.HexColor("#263746")
     pdfmetrics.registerFont(TTFont("NotoTC", str(FONT)))
     pdfmetrics.registerFontFamily("NotoTC", normal="NotoTC", bold="NotoTC", italic="NotoTC")
     styles = {
-        "title": ParagraphStyle("title", fontName="NotoTC", fontSize=17, leading=24,
-                                textColor=colors.HexColor("#173c5a"), spaceAfter=14),
-        "h2": ParagraphStyle("h2", fontName="NotoTC", fontSize=12.2, leading=18,
-                             textColor=colors.HexColor("#173c5a"), spaceBefore=11,
+        "title": ParagraphStyle("title", fontName="NotoTC", fontSize=19 if high_contrast else 17,
+                                leading=28 if high_contrast else 24,
+                                textColor=heading, spaceAfter=14),
+        "h2": ParagraphStyle("h2", fontName="NotoTC", fontSize=15 if high_contrast else 12.2,
+                             leading=22 if high_contrast else 18,
+                             textColor=heading, spaceBefore=11,
                              spaceAfter=6, keepWithNext=True),
-        "h3": ParagraphStyle("h3", fontName="NotoTC", fontSize=10, leading=15,
-                             textColor=colors.HexColor("#265a79"), spaceBefore=7,
+        "h3": ParagraphStyle("h3", fontName="NotoTC", fontSize=12 if high_contrast else 10,
+                             leading=18 if high_contrast else 15,
+                             textColor=subheading, spaceBefore=7,
                              spaceAfter=4, keepWithNext=True),
         "body": ParagraphStyle("body", fontName="NotoTC", fontSize=body_font_size,
                                leading=body_font_size * 1.55,
-                               textColor=colors.HexColor("#263746"), spaceAfter=4.5),
+                               textColor=body_color, spaceAfter=6 if high_contrast else 4.5),
         "bullet": ParagraphStyle("bullet", fontName="NotoTC", fontSize=body_font_size - 0.1,
                                  leading=(body_font_size - 0.1) * 1.52,
                                  leftIndent=12, firstLineIndent=-10,
-                                 textColor=colors.HexColor("#263746"), spaceAfter=3.5),
+                                 textColor=body_color, spaceAfter=5 if high_contrast else 3.5),
         "table": ParagraphStyle("table", fontName="NotoTC", fontSize=7.2, leading=10.8,
-                                textColor=colors.HexColor("#263746")),
+                                textColor=body_color),
         "table_head": ParagraphStyle("table_head", fontName="NotoTC", fontSize=7.3,
-                                     leading=11, textColor=colors.HexColor("#173c5a")),
+                                     leading=11, textColor=heading),
     }
     target.parent.mkdir(parents=True, exist_ok=True)
     doc = BaseDocTemplate(str(target), pagesize=A4, leftMargin=38, rightMargin=38,
