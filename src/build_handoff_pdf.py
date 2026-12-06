@@ -1,4 +1,4 @@
-"""Render the team handoff Markdown as a shareable PDF."""
+"""Render project Markdown guides as shareable PDFs."""
 from __future__ import annotations
 
 import html
@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "results" / "TEAM_HANDOFF_zh-TW.md"
 TARGET = ROOT / "output" / "pdf" / "HDP-HMM_團隊交接與匯報指引.pdf"
 FONT = Path(r"C:\Windows\Fonts\NotoSansTC-VF.ttf")
+HEADER = "SEEM4760  |  HDP-HMM 專題交接"
 
 
 def inline(text: str) -> str:
@@ -38,7 +39,7 @@ def page_frame(canvas, doc):
     canvas.line(38, h - 39, w - 38, h - 39)
     canvas.setFont("NotoTC", 8)
     canvas.setFillColor(colors.HexColor("#607080"))
-    canvas.drawString(40, h - 32, "SEEM4760  |  HDP-HMM 專題交接")
+    canvas.drawString(40, h - 32, HEADER)
     canvas.drawRightString(w - 40, 25, f"{doc.page}")
     canvas.restoreState()
 
@@ -77,7 +78,10 @@ def parse_table(lines, styles, available_width):
     return table
 
 
-def main():
+def main(source=SOURCE, target=TARGET, title="HDP-HMM 團隊交接與匯報指引",
+         header="SEEM4760  |  HDP-HMM 專題交接", body_font_size=8.4):
+    global HEADER
+    HEADER = header
     pdfmetrics.registerFont(TTFont("NotoTC", str(FONT)))
     pdfmetrics.registerFontFamily("NotoTC", normal="NotoTC", bold="NotoTC", italic="NotoTC")
     styles = {
@@ -89,9 +93,11 @@ def main():
         "h3": ParagraphStyle("h3", fontName="NotoTC", fontSize=10, leading=15,
                              textColor=colors.HexColor("#265a79"), spaceBefore=7,
                              spaceAfter=4, keepWithNext=True),
-        "body": ParagraphStyle("body", fontName="NotoTC", fontSize=8.4, leading=13.2,
+        "body": ParagraphStyle("body", fontName="NotoTC", fontSize=body_font_size,
+                               leading=body_font_size * 1.55,
                                textColor=colors.HexColor("#263746"), spaceAfter=4.5),
-        "bullet": ParagraphStyle("bullet", fontName="NotoTC", fontSize=8.3, leading=12.7,
+        "bullet": ParagraphStyle("bullet", fontName="NotoTC", fontSize=body_font_size - 0.1,
+                                 leading=(body_font_size - 0.1) * 1.52,
                                  leftIndent=12, firstLineIndent=-10,
                                  textColor=colors.HexColor("#263746"), spaceAfter=3.5),
         "table": ParagraphStyle("table", fontName="NotoTC", fontSize=7.2, leading=10.8,
@@ -99,15 +105,15 @@ def main():
         "table_head": ParagraphStyle("table_head", fontName="NotoTC", fontSize=7.3,
                                      leading=11, textColor=colors.HexColor("#173c5a")),
     }
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    doc = BaseDocTemplate(str(TARGET), pagesize=A4, leftMargin=38, rightMargin=38,
-                          topMargin=49, bottomMargin=40, title="HDP-HMM 團隊交接與匯報指引",
+    target.parent.mkdir(parents=True, exist_ok=True)
+    doc = BaseDocTemplate(str(target), pagesize=A4, leftMargin=38, rightMargin=38,
+                          topMargin=49, bottomMargin=40, title=title,
                           author="SEEM4760 project team")
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height,
                   leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     doc.addPageTemplates(PageTemplate(id="main", frames=[frame], onPage=page_frame))
     story = []
-    lines = SOURCE.read_text(encoding="utf-8").splitlines()
+    lines = source.read_text(encoding="utf-8").splitlines()
     i = 0
     while i < len(lines):
         line = lines[i].strip()
@@ -135,7 +141,7 @@ def main():
             story.append(Paragraph(inline(line), styles["body"]))
         i += 1
     doc.build(story)
-    print(TARGET)
+    print(target)
 
 
 if __name__ == "__main__":
